@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>HimaruOfficial — Portfolio & Deploy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+<div class="page">
+
+  <!-- Particles -->
+  <div id="particles" aria-hidden="true"></div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="nav">
+      <div class="brand">
+        <div class="logo-badge">HO</div>
+        <h1>HimaruOfficial</h1>
+      </div>
+      <nav class="nav-links" role="navigation" aria-label="Main">
+        <button onclick="scrollToTop()">Home</button>
+        <button onclick="openTutorial()">Cara Penggunaan</button>
+        <button onclick="showContact()">Kontak</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero + Panel -->
+  <main>
+    <section class="hero">
+      <div class="hero-card">
+        <h2>HimaruOfficial — Web Tools & Deploy</h2>
+        <p class="lead">Situs kecil untuk mengunggah file HTML dan langsung melakukan deploy ke Vercel. Dilengkapi panel cepat, tutorial, dan notifikasi hasil deploy.</p>
+
+        <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-top:10px;">
+          <button class="btn-primary" onclick="openTutorial()">Lihat Tutorial</button>
+          <button class="btn-ghost" onclick="scrollToPanel()">Buka Panel Deploy</button>
+        </div>
+      </div>
+
+      <aside class="panel" id="deployPanel" aria-labelledby="deployTitle">
+        <h3 id="deployTitle">Panel Deploy Cepat</h3>
+
+        <div class="field">
+          <label for="siteName">🌐 Nama Website (tanpa spasi)</label>
+          <input id="siteName" type="text" placeholder="contoh: himaru-test" autocomplete="off">
+        </div>
+
+        <div class="field">
+          <label for="htmlFile">📄 Upload File HTML</label>
+          <input id="htmlFile" type="file" accept=".html">
+        </div>
+
+        <button class="btn-primary" id="deployBtn" type="button">⚡ Deploy Sekarang</button>
+
+        <div id="result" class="result" role="status" aria-live="polite"></div>
+      </aside>
+    </section>
+
+    <!-- Additional sections (portfolio-like) -->
+    <div class="sections">
+      <section class="about">
+        <h3>Tentang</h3>
+        <p>Saya (Himaru) menyediakan tools sederhana untuk cepat mendeply halaman statis ke Vercel. Halaman ini berfungsi sebagai panel cepat & juga contoh portofolio tampilan profesional.</p>
+      </section>
+
+      <section class="projects">
+        <h3>Projek (contoh)</h3>
+        <div class="projects-grid" aria-hidden="false">
+          <div class="project-card"><strong>Project A</strong><p>Contoh website statis, di-deploy via panel ini.</p></div>
+          <div class="project-card"><strong>Project B</strong><p>Landing page portofolio dan showcase.</p></div>
+          <div class="project-card"><strong>Project C</strong><p>Proyek mini lainnya — template HTML sederhana.</p></div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>© 2025 HimaruOfficial</div>
+      <div style="flex:1; padding:0 12px;"><div class="footer-glow" aria-hidden="true"></div></div>
+      <div>Contact: himaru.official@gmail.com</div>
+    </div>
+  </footer>
+</div>
+
+<!-- Modal tutorial -->
+<div class="modal" id="tutorialModal" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="modal-card">
+    <h3>📘 Cara Penggunaan</h3>
+    <ol style="margin-top:10px; color:#475569; line-height:1.6;">
+      <li>Siapkan file <b>index.html</b> di perangkatmu.</li>
+      <li>Masukkan nama website pada form (tanpa spasi).</li>
+      <li>Pilih file HTML dan klik <b>Deploy Sekarang</b>.</li>
+      <li>Tunggu proses; bila berhasil, link akan muncul di area hasil.</li>
+    </ol>
+    <div style="text-align:right; margin-top:14px;">
+      <button class="btn-primary" onclick="closeTutorial()">Tutup</button>
+    </div>
+  </div>
+</div>
+
+<!-- Audio (optional short notifications) -->
+<audio id="sndSuccess" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_5b3c17dc54.mp3?filename=success-1-6297.mp3"></audio>
+<audio id="sndError" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_74a3f7f2e8.mp3?filename=error-2-126514.mp3"></audio>
+<audio id="sndLoading" src="https://cdn.pixabay.com/download/audio/2021/09/03/audio_7e04e9a3b3.mp3?filename=processing-102.mp3"></audio>
+ <script src="script.js"></script>
+
+</body>
+</html>
